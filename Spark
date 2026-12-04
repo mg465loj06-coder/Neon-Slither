@@ -1,0 +1,30 @@
+import java.awt.Color;
+import java.awt.Graphics2D;
+
+public class Spark {
+    double x, y, vx, vy, life;
+
+    public Spark(double x, double y, double vx, double vy) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.life = 1.0;
+    }
+
+    public void update() {
+        x += vx;
+        y += vy;
+        life -= 0.04;
+    }
+
+    public boolean isDead() {
+        return life <= 0;
+    }
+
+    public void draw(Graphics2D g) {
+        int alpha = Math.max(0, Math.min(255, (int) (life * 255)));
+        g.setColor(new Color(255, 159, 208, alpha));
+        g.fillRect((int) x, (int) y, 3, 3);
+    }
+}
